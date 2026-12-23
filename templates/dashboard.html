@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+<div class="home">
+  <section class="hero">
+    <span class="orb one"></span><span class="orb two"></span>
+    <p class="hello" id="hello">Welcome</p>
+    <h1>{{ email.split('@')[0] }}, <em>you're in.</em></h1>
+    <p class="lead">Explore what {{ brand }} has to offer. Signed in as {{ email }}</p>
+    <div class="hero-buttons">
+      <a class="btn primary" href="{{ url_for('pages.projects') }}">View Projects &rarr;</a>
+      <a class="btn" href="{{ url_for('pages.contact') }}">Contact Us</a>
+    </div>
+  </section>
+
+  <h2 class="heading">Quick <em>Access</em></h2>
+  <div class="cards">
+    {% for page, icon, title, text in [
+        ('about', '👋', 'About', 'Learn who we are.'),
+        ('projects', '🚀', 'Projects', 'See what we have built.'),
+        ('services', '🛠️', 'Services', 'Find out how we can help.'),
+        ('contact', '✉️', 'Contact', 'Send us a message.')] %}
+      <a class="card" href="{{ url_for('pages.' ~ page) }}">
+        <span class="icon">{{ icon }}</span>
+        <h2>{{ title }}</h2>
+        <p>{{ text }}</p>
+      </a>
+    {% endfor %}
+  </div>
+
+  <h2 class="heading">How It <em>Works</em></h2>
+  <div class="cards">
+    <div class="card"><span class="icon">1</span><h2>Tell us your idea</h2><p>Send a message from the Contact page.</p></div>
+    <div class="card"><span class="icon">2</span><h2>We plan it</h2><p>We discuss the goals and the features.</p></div>
+    <div class="card"><span class="icon">3</span><h2>We build it</h2><p>Design, development and testing.</p></div>
+  </div>
+
+  <form method="post" action="{{ url_for('logout') }}" class="logout">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <button class="btn">Log Out</button>
+  </form>
+  <footer>&copy; {{ brand }}. All rights reserved.</footer>
+</div>
+<script>
+  const hour = new Date().getHours();
+  document.getElementById("hello").textContent =
+    hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+</script>
+{% endblock %}

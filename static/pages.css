@@ -1,0 +1,28 @@
+.page { grid-column: 1 / -1; padding: 70px 8%; text-align: center; }
+.page h1 { color: var(--lilac); animation: fadeUp .7s ease both; }
+.page .sub { color: var(--muted); margin: 16px 0 46px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+.card {
+  background: var(--input); padding: 34px 26px; border-radius: 14px;
+  border: 1px solid rgba(127,127,160,.2);
+  animation: fadeUp .7s ease backwards;
+  transition: transform .3s, box-shadow .3s, border-color .3s;
+}
+.card:hover { transform: translateY(-8px); border-color: var(--purple); box-shadow: 0 14px 34px rgba(124,77,255,.35); }
+.card h2 { font-size: 1.2rem; margin-bottom: 12px; }
+.card p { color: var(--muted); line-height: 1.7; }
+
+.contact-form { max-width: 520px; margin: 50px auto 0; text-align: left; }
+.contact-form input, .contact-form textarea {
+  width: 100%; margin-bottom: 18px; padding: 14px; border-radius: 8px;
+  background: var(--input); color: var(--text); font: inherit;
+  border: 1px solid rgba(127,127,160,.2); outline: none; resize: vertical;
+}
+.contact-form input:focus, .contact-form textarea:focus {
+  border-color: var(--purple); box-shadow: 0 0 0 3px rgba(124,77,255,.3);
+}
+
+/* Scroll animations */
+.card.reveal { animation: none; }
+.reveal { transition: opacity .7s ease, transform .5s ease, box-shadow .3s, border-color .3s; }
+.reveal:not(.visible) { opacity: 0; transform: translateY(50px); }

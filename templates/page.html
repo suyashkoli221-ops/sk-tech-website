@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page">
+  <h1>{{ title }}</h1>
+  <p class="sub">{{ subtitle }}</p>
+  <div class="cards">
+    {% for heading, text in cards %}
+      <article class="card" style="animation-delay: {{ loop.index0 * 0.15 }}s">
+        <h2>{{ heading }}</h2>
+        <p>{{ text }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
